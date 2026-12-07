@@ -16,9 +16,12 @@ except ImportError:  # pragma: no cover - 无头环境走这里
     tk = None
 
 from .engine import WorldEngine
+from .flower_delivery import format_holdout_report, verify_artifact
 from .models import EventKind
 from .scenarios import (
     dependent_events_frozen,
+    flower_consignment_delivery,
+    flower_ticket_expired_holdout,
     identity_lost_during_freeze,
     pause_and_external_delivery,
     recipient_deregistered_before_freeze,
@@ -50,13 +53,16 @@ if tk is not None:  # pragma: no cover - 无头环境不定义界面类
         def __init__(self):
             super().__init__()
             self.title("冻结房间 · 可收信的世界时钟场景")
-            self.geometry("1080x760")
+            self.geometry("1080x900")
             self.engine = WorldEngine()
             self._mail_seq = 0
+            self.flower_commission = None
+            self.room_wrap = None
 
             self._build_clock_bar()
             self._build_room_panels()
             self._build_action_bar()
+            self._build_flower_panel()
             self._build_backlog_panel()
             self.refresh()
 
@@ -74,8 +80,15 @@ if tk is not None:  # pragma: no cover - 无头环境不定义界面类
                        command=lambda: self._advance(5)).pack(side="left")
 
         def _build_room_panels(self):
-            wrap = ttk.Frame(self, padding=8)
-            wrap.pack(fill="x")
+            # 鲜花委托使用「冻室寄售柜 / 鲜花柜台」命名房间，载入不同场景时
+            # 按当前引擎的 room_ids 重建面板，保证 refresh 的 room_vars 对齐。
+            if self.room_wrap is None:
+                self.room_wrap = ttk.Frame(self, padding=8)
+                self.room_wrap.pack(fill="x")
+            else:
+                for child in self.room_wrap.winfo_children():
+                    child.destroy()
+            wrap = self.room_wrap
             self.room_vars = {}
             self.room_frames = {}
             for room_id in self.engine.room_ids:
@@ -134,6 +147,29 @@ if tk is not None:  # pragma: no cover - 无头环境不定义界面类
                     row=0, column=i, padx=4)
             ttk.Button(bar, text="重置世界", command=self._reset).grid(
                 row=0, column=len(scenarios), padx=12)
+            ttk.Button(
+                bar,
+                text="冻室寄售柜·鲜花交付（花龄随箱内钟 / 券随买家世界 / 封箱证据 / 可回走地图）",
+                command=self._load_flower_delivery,
+            ).grid(row=1, column=0, columnspan=6, sticky="w", padx=4, pady=(6, 0))
+
+        def _build_flower_panel(self):
+            panel = ttk.LabelFrame(
+                self,
+                text="冻室寄售柜的鲜花交付（世界时钟场景新增委托；载入后上方房间面板即该委托的引擎）",
+                padding=8)
+            panel.pack(fill="x", padx=8, pady=(0, 8))
+            btn_row = ttk.Frame(panel)
+            btn_row.pack(fill="x")
+            ttk.Button(btn_row, text="载入鲜花委托地图",
+                       command=self._load_flower_delivery).pack(side="left", padx=2)
+            ttk.Button(btn_row, text="票据已到期·世界时钟留出重走",
+                       command=self._flower_holdout).pack(side="left", padx=2)
+            ttk.Button(btn_row, text="重新打开成件·按地图核对",
+                       command=self._flower_verify_artifact).pack(side="left", padx=2)
+            self.flower_text = tk.Text(panel, height=12, wrap="word")
+            self.flower_text.pack(fill="x", pady=(6, 0))
+            self.flower_text.configure(state="disabled")
 
         def _build_backlog_panel(self):
             panel = ttk.LabelFrame(
@@ -189,11 +225,62 @@ if tk is not None:  # pragma: no cover - 无头环境不定义界面类
         def _load_pause(self):
             self._set_engine(pause_and_external_delivery())
 
+        # ---------- 冻室寄售柜的鲜花交付 ----------
+
+        def _load_flower_delivery(self):
+            commission = flower_consignment_delivery()
+            self.flower_commission = commission
+            self._set_engine(commission.engine)
+            self._render_flower()
+            messagebox_info(
+                "冻室寄售柜的鲜花交付",
+                "已载入 23 个可回走检查点的标准委托。\n"
+                "花龄随箱内时钟、取货券随买家世界时钟；开箱时两券面完全相同。\n"
+                "第一次分歧定位在 n15_swap_evidence（交换封箱证据）。\n"
+                "地图引导恢复封箱 manifest 后，交付时柜台能取的花只有 B-02，"
+                "正确退 DEP-02；票据已到期的 V-01 与过龄 B-01 带旧材料继续处置，"
+                "DEP-01 暂挂不错退。\n"
+                "可用面板按钮做「票据已到期留出重走」与「成件地图核对」。",
+            )
+
+        def _render_flower(self, extra: str = ""):
+            if self.flower_commission is None:
+                return
+            text = self.flower_commission.panel_text()
+            if extra:
+                text += "\n\n" + extra
+            self.flower_text.configure(state="normal")
+            self.flower_text.delete("1.0", "end")
+            self.flower_text.insert("1.0", text)
+            self.flower_text.configure(state="disabled")
+
+        def _flower_holdout(self):
+            if self.flower_commission is None:
+                self._load_flower_delivery()
+            report = flower_ticket_expired_holdout()
+            self._render_flower(format_holdout_report(report))
+
+        def _flower_verify_artifact(self):
+            report = verify_artifact()
+            lines = [
+                "【重新打开实际收到的成件 · 按可回走地图核对】",
+                f"成件：{report['loaded_from']}",
+                f"封卷摘要一致：{'是' if report['digest_ok'] else '否'}",
+                f"地图回走：{report['map_replay']['nodes_checked']} 个检查点，"
+                f"{'无分歧' if report['map_replay']['ok'] else '存在快照分歧'}",
+                f"留出检验：{'通过' if report['holdout']['passed'] else '未通过'}；"
+                f"第一次分歧：{report['holdout']['first_divergence_node']}",
+                "结论：" + ("早先决定全部核对一致" if report["ok"] else "核对发现不一致"),
+            ]
+            self._render_flower("\n".join(lines))
+
         def _reset(self):
             self._set_engine(WorldEngine())
 
         def _set_engine(self, engine):
             self.engine = engine
+            if set(engine.room_ids) != set(self.room_vars):
+                self._build_room_panels()
             self.refresh()
 
         # ---------- 渲染 ----------

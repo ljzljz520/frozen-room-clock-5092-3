@@ -1,0 +1,5020 @@
+{
+  "schema": "frozen-rooms.flower-delivery-map/v1",
+  "scene_id": "flower-consignment-delivery",
+  "title": "冻室寄售柜的鲜花交付 · 可回走地图",
+  "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+  "audit_ticks": {
+    "world": 8,
+    "box": 8
+  },
+  "script": [
+    {
+      "action": "start",
+      "args": {}
+    },
+    {
+      "action": "freeze_cabinet",
+      "args": {}
+    },
+    {
+      "action": "place_flowers",
+      "args": {
+        "seal_id": "SEAL-A",
+        "order_id": "FL-01",
+        "bouquet_id": "B-01",
+        "name": "红玫瑰·初雪束",
+        "placed_box_tick": 0,
+        "age_limit": 4,
+        "deposit_id": "DEP-01",
+        "amount": 120
+      }
+    },
+    {
+      "action": "seal_parcel",
+      "args": {
+        "seal_id": "SEAL-A"
+      }
+    },
+    {
+      "action": "advance_world",
+      "args": {
+        "steps": 1
+      }
+    },
+    {
+      "action": "issue_voucher",
+      "args": {
+        "voucher_id": "V-01",
+        "order_id": "FL-01",
+        "expires_at": 6
+      }
+    },
+    {
+      "action": "advance_world",
+      "args": {
+        "steps": 1
+      }
+    },
+    {
+      "action": "advance_box",
+      "args": {
+        "steps": 2
+      }
+    },
+    {
+      "action": "place_flowers",
+      "args": {
+        "seal_id": "SEAL-B",
+        "order_id": "FL-02",
+        "bouquet_id": "B-02",
+        "name": "铃兰·晨露束",
+        "placed_box_tick": 2,
+        "age_limit": 7,
+        "deposit_id": "DEP-02",
+        "amount": 200
+      }
+    },
+    {
+      "action": "issue_voucher",
+      "args": {
+        "voucher_id": "V-02",
+        "order_id": "FL-02",
+        "expires_at": 12
+      }
+    },
+    {
+      "action": "seal_parcel",
+      "args": {
+        "seal_id": "SEAL-B"
+      }
+    },
+    {
+      "action": "advance_world",
+      "args": {
+        "steps": 6
+      }
+    },
+    {
+      "action": "advance_box",
+      "args": {
+        "steps": 6
+      }
+    },
+    {
+      "action": "open_cabinet",
+      "args": {}
+    },
+    {
+      "action": "observe_faces",
+      "args": {}
+    },
+    {
+      "action": "swap_evidence",
+      "args": {
+        "seal_a": "SEAL-A",
+        "seal_b": "SEAL-B"
+      }
+    },
+    {
+      "action": "evaluate_naive_freshness",
+      "args": {
+        "voucher_id": "V-01"
+      }
+    },
+    {
+      "action": "evaluate_naive_expiry_clear",
+      "args": {
+        "voucher_id": "V-01"
+      }
+    },
+    {
+      "action": "restore_localization",
+      "args": {}
+    },
+    {
+      "action": "query_counter",
+      "args": {}
+    },
+    {
+      "action": "deliver",
+      "args": {
+        "voucher_id": "V-02",
+        "use_manifest": true
+      }
+    },
+    {
+      "action": "dispose_branch",
+      "args": {
+        "voucher_id": "V-01"
+      }
+    },
+    {
+      "action": "close_editing",
+      "args": {}
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "n00_start",
+      "seq": 0,
+      "phase": "commission",
+      "action": "start",
+      "args": {},
+      "title": "start",
+      "detail": "委托建档：双时钟归零，地图开始记录。",
+      "world_tick": 0,
+      "box_tick": 0,
+      "decision": null,
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 0,
+        "box_tick": 0,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": false,
+        "vouchers": {},
+        "bouquets": {},
+        "deposits": {},
+        "parcels": {},
+        "evidence_register": {},
+        "manifest": {},
+        "counter_board": [],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "运行中",
+          "applied": [],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n01_freeze_cabinet",
+      "seq": 1,
+      "phase": "commission",
+      "action": "freeze_cabinet",
+      "args": {},
+      "title": "freeze_cabinet",
+      "detail": "冻室寄售柜在买家世界 tick=0 冻结，材料来信进入积压。",
+      "world_tick": 0,
+      "box_tick": 0,
+      "decision": null,
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 0,
+        "box_tick": 0,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": false,
+        "vouchers": {},
+        "bouquets": {},
+        "deposits": {},
+        "parcels": {},
+        "evidence_register": {},
+        "manifest": {},
+        "counter_board": [],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n02_place_flowers",
+      "seq": 2,
+      "phase": "commission",
+      "action": "place_flowers",
+      "args": {
+        "seal_id": "SEAL-A",
+        "order_id": "FL-01",
+        "bouquet_id": "B-01",
+        "name": "红玫瑰·初雪束",
+        "placed_box_tick": 0,
+        "age_limit": 4,
+        "deposit_id": "DEP-01",
+        "amount": 120
+      },
+      "title": "place_flowers",
+      "detail": "花束 B-01「红玫瑰·初雪束」入封箱位 SEAL-A，箱内 tick=0 起算花龄，花龄上限 4；押金 DEP-01=120 同箱托管。",
+      "world_tick": 0,
+      "box_tick": 0,
+      "decision": {
+        "kind": "flowers_placed",
+        "seal_id": "SEAL-A",
+        "order_id": "FL-01",
+        "bouquet_id": "B-01",
+        "name": "红玫瑰·初雪束",
+        "placed_box_tick": 0,
+        "age_limit": 4,
+        "deposit_id": "DEP-01",
+        "deposit_amount": 120
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 0,
+        "box_tick": 0,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": false,
+        "vouchers": {},
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 0,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": false
+          }
+        },
+        "evidence_register": {},
+        "manifest": {},
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": null,
+            "voucher_id": null,
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 0,
+            "box_tick": 0,
+            "ticket_status": "无取货券",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱",
+              "封箱证据缺失定位"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [
+            "mat-flower-B-01"
+          ],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n03_seal_parcel",
+      "seq": 3,
+      "phase": "commission",
+      "action": "seal_parcel",
+      "args": {
+        "seal_id": "SEAL-A"
+      },
+      "title": "seal_parcel",
+      "detail": "封箱 SEAL-A：封箱证据 SEAL-TOKEN-SEAL-A 写下定位 SEAL-A → FL-01（花 B-01/押金 DEP-01），双时钟读数 W=0/B=0。",
+      "world_tick": 0,
+      "box_tick": 0,
+      "decision": {
+        "kind": "sealed",
+        "seal_id": "SEAL-A",
+        "order_id": "FL-01",
+        "bouquet_id": "B-01",
+        "deposit_id": "DEP-01",
+        "sealed_world_tick": 0,
+        "sealed_box_tick": 0,
+        "token": "SEAL-TOKEN-SEAL-A"
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 0,
+        "box_tick": 0,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": false,
+        "vouchers": {},
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 0,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": false
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": null,
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 0,
+            "box_tick": 0,
+            "ticket_status": "无取货券",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A"
+          ],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n04_advance_world",
+      "seq": 4,
+      "phase": "commission",
+      "action": "advance_world",
+      "args": {
+        "steps": 1
+      },
+      "title": "advance_world",
+      "detail": "买家世界时钟 +1 → tick=1（取货券随此钟）。",
+      "world_tick": 1,
+      "box_tick": 0,
+      "decision": null,
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 1,
+        "box_tick": 0,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": false,
+        "vouchers": {},
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 0,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": false
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": null,
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 1,
+            "box_tick": 0,
+            "ticket_status": "无取货券",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A"
+          ],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n05_issue_voucher",
+      "seq": 5,
+      "phase": "commission",
+      "action": "issue_voucher",
+      "args": {
+        "voucher_id": "V-01",
+        "order_id": "FL-01",
+        "expires_at": 6
+      },
+      "title": "issue_voucher",
+      "detail": "发出取货券 V-01（FL-01），券面与另一张完全相同，买家世界 tick=1 发出、tick=6 到期。",
+      "world_tick": 1,
+      "box_tick": 0,
+      "decision": {
+        "kind": "voucher_issued",
+        "voucher_id": "V-01",
+        "order_id": "FL-01",
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "issued_world_tick": 1,
+        "expires_world_tick": 6
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 1,
+        "box_tick": 0,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 0,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": false
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 1,
+            "box_tick": 0,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01"
+          ],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n06_advance_world",
+      "seq": 6,
+      "phase": "commission",
+      "action": "advance_world",
+      "args": {
+        "steps": 1
+      },
+      "title": "advance_world",
+      "detail": "买家世界时钟 +1 → tick=2（取货券随此钟）。",
+      "world_tick": 2,
+      "box_tick": 0,
+      "decision": null,
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 2,
+        "box_tick": 0,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 0,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": false
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 2,
+            "box_tick": 0,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01"
+          ],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n07_advance_box",
+      "seq": 7,
+      "phase": "commission",
+      "action": "advance_box",
+      "args": {
+        "steps": 2
+      },
+      "title": "advance_box",
+      "detail": "箱内时钟 +2 → tick=2（花龄随此钟）。",
+      "world_tick": 2,
+      "box_tick": 2,
+      "decision": null,
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 2,
+        "box_tick": 2,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 2,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": false
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 2,
+            "box_tick": 2,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01"
+          ],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n08_place_flowers",
+      "seq": 8,
+      "phase": "commission",
+      "action": "place_flowers",
+      "args": {
+        "seal_id": "SEAL-B",
+        "order_id": "FL-02",
+        "bouquet_id": "B-02",
+        "name": "铃兰·晨露束",
+        "placed_box_tick": 2,
+        "age_limit": 7,
+        "deposit_id": "DEP-02",
+        "amount": 200
+      },
+      "title": "place_flowers",
+      "detail": "花束 B-02「铃兰·晨露束」入封箱位 SEAL-B，箱内 tick=2 起算花龄，花龄上限 7；押金 DEP-02=200 同箱托管。",
+      "world_tick": 2,
+      "box_tick": 2,
+      "decision": {
+        "kind": "flowers_placed",
+        "seal_id": "SEAL-B",
+        "order_id": "FL-02",
+        "bouquet_id": "B-02",
+        "name": "铃兰·晨露束",
+        "placed_box_tick": 2,
+        "age_limit": 7,
+        "deposit_id": "DEP-02",
+        "deposit_amount": 200
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 2,
+        "box_tick": 2,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 2,
+            "flower_status": "花龄未过"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 0,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": false
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": false
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 2,
+            "box_tick": 2,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": null,
+            "voucher_id": null,
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 2,
+            "box_tick": 2,
+            "ticket_status": "无取货券",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱",
+              "封箱证据缺失定位"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02"
+          ],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n09_issue_voucher",
+      "seq": 9,
+      "phase": "commission",
+      "action": "issue_voucher",
+      "args": {
+        "voucher_id": "V-02",
+        "order_id": "FL-02",
+        "expires_at": 12
+      },
+      "title": "issue_voucher",
+      "detail": "发出取货券 V-02（FL-02），券面与另一张完全相同，买家世界 tick=2 发出、tick=12 到期。",
+      "world_tick": 2,
+      "box_tick": 2,
+      "decision": {
+        "kind": "voucher_issued",
+        "voucher_id": "V-02",
+        "order_id": "FL-02",
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "issued_world_tick": 2,
+        "expires_world_tick": 12
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 2,
+        "box_tick": 2,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 2,
+            "flower_status": "花龄未过"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 0,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": false
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": false
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 2,
+            "box_tick": 2,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": null,
+            "voucher_id": null,
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 2,
+            "box_tick": 2,
+            "ticket_status": "无取货券",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱",
+              "封箱证据缺失定位"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-voucher-V-02"
+          ],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n10_seal_parcel",
+      "seq": 10,
+      "phase": "commission",
+      "action": "seal_parcel",
+      "args": {
+        "seal_id": "SEAL-B"
+      },
+      "title": "seal_parcel",
+      "detail": "封箱 SEAL-B：封箱证据 SEAL-TOKEN-SEAL-B 写下定位 SEAL-B → FL-02（花 B-02/押金 DEP-02），双时钟读数 W=2/B=2。",
+      "world_tick": 2,
+      "box_tick": 2,
+      "decision": {
+        "kind": "sealed",
+        "seal_id": "SEAL-B",
+        "order_id": "FL-02",
+        "bouquet_id": "B-02",
+        "deposit_id": "DEP-02",
+        "sealed_world_tick": 2,
+        "sealed_box_tick": 2,
+        "token": "SEAL-TOKEN-SEAL-B"
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 2,
+        "box_tick": 2,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 2,
+            "flower_status": "花龄未过"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 0,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": false
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": false
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 2,
+            "box_tick": 2,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 2,
+            "box_tick": 2,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-voucher-V-02",
+            "mat-seal-SEAL-B"
+          ],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n11_advance_world",
+      "seq": 11,
+      "phase": "commission",
+      "action": "advance_world",
+      "args": {
+        "steps": 6
+      },
+      "title": "advance_world",
+      "detail": "买家世界时钟 +6 → tick=8（取货券随此钟）。",
+      "world_tick": 8,
+      "box_tick": 2,
+      "decision": null,
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 2,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 2,
+            "flower_status": "花龄未过"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 0,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": false
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": false
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 2,
+            "ticket_status": "票据已到期",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱",
+              "票据已到期"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 2,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-voucher-V-02",
+            "mat-seal-SEAL-B"
+          ],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n12_advance_box",
+      "seq": 12,
+      "phase": "commission",
+      "action": "advance_box",
+      "args": {
+        "steps": 6
+      },
+      "title": "advance_box",
+      "detail": "箱内时钟 +6 → tick=8（花龄随此钟）。",
+      "world_tick": 8,
+      "box_tick": 8,
+      "decision": null,
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 8,
+        "opened": false,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 8,
+            "flower_status": "花束已过龄"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 6,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": false
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": false
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "柜未开箱",
+              "票据已到期",
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "柜未开箱"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "已冻结",
+          "applied": [],
+          "backlog": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-voucher-V-02",
+            "mat-seal-SEAL-B"
+          ],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n13_open_cabinet",
+      "seq": 13,
+      "phase": "commission",
+      "action": "open_cabinet",
+      "args": {},
+      "title": "open_cabinet",
+      "detail": "开箱：柜内材料积压在买家世界 tick=8 恢复核定，采用 6 份旧材料：mat-flower-B-01, mat-seal-SEAL-A, mat-voucher-V-01, mat-flower-B-02, mat-seal-SEAL-B, mat-voucher-V-02。",
+      "world_tick": 8,
+      "box_tick": 8,
+      "decision": null,
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 8,
+        "opened": true,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 8,
+            "flower_status": "花束已过龄"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 6,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": true
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": true
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "票据已到期",
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": true,
+            "blockers": []
+          }
+        ],
+        "counter_available": [
+          "B-02"
+        ],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "运行中",
+          "applied": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-seal-SEAL-B",
+            "mat-voucher-V-02"
+          ],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n14_observe_faces",
+      "seq": 14,
+      "phase": "commission",
+      "action": "observe_faces",
+      "args": {},
+      "title": "observe_faces",
+      "detail": "开箱核验券面：两张取货券文案、版式完全相同，券面不含委托差异。",
+      "world_tick": 8,
+      "box_tick": 8,
+      "decision": {
+        "kind": "faces_observed",
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "identical": true,
+        "note": "开箱时两种券面完全相同；券面无法把取货券定位到具体封箱位，身份只能依靠封箱证据与台账。"
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 8,
+        "opened": true,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 8,
+            "flower_status": "花束已过龄"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 6,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": true
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": true
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "票据已到期",
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": true,
+            "blockers": []
+          }
+        ],
+        "counter_available": [
+          "B-02"
+        ],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [],
+        "engine": {
+          "cabinet_state": "运行中",
+          "applied": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-seal-SEAL-B",
+            "mat-voucher-V-02"
+          ],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n15_swap_evidence",
+      "seq": 15,
+      "phase": "commission",
+      "action": "swap_evidence",
+      "args": {
+        "seal_a": "SEAL-A",
+        "seal_b": "SEAL-B"
+      },
+      "title": "swap_evidence",
+      "detail": "交换 SEAL-A/SEAL-B 的封箱证据登记：定位由 SEAL-A→FL-01、SEAL-B→FL-02 改为 SEAL-A→FL-02、SEAL-B→FL-01；柜台据此定位到的花与押金随之改变。",
+      "world_tick": 8,
+      "box_tick": 8,
+      "decision": {
+        "kind": "evidence_swapped",
+        "first_divergence": {
+          "node_id": "n15_swap_evidence",
+          "index": 15,
+          "field": "register",
+          "trace_a_value": {
+            "SEAL-A": "FL-01",
+            "SEAL-B": "FL-02"
+          },
+          "trace_b_value": {
+            "SEAL-A": "FL-02",
+            "SEAL-B": "FL-01"
+          }
+        },
+        "routing_change": {
+          "V-01": {
+            "before": {
+              "order_id": "FL-01",
+              "seal_id": "SEAL-A",
+              "bouquet_id": "B-01",
+              "flower_status": "花束已过龄",
+              "deposit_id": "DEP-01",
+              "deposit_amount": 120
+            },
+            "after": {
+              "order_id": "FL-01",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "flower_status": "花龄未过",
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            }
+          },
+          "V-02": {
+            "before": {
+              "order_id": "FL-02",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "flower_status": "花龄未过",
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "after": {
+              "order_id": "FL-02",
+              "seal_id": "SEAL-A",
+              "bouquet_id": "B-01",
+              "flower_status": "花束已过龄",
+              "deposit_id": "DEP-01",
+              "deposit_amount": 120
+            }
+          }
+        }
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 8,
+        "opened": true,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 8,
+            "flower_status": "花束已过龄"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 6,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": true
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": true
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-02",
+          "SEAL-B": "FL-01"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "票据已到期"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [],
+        "swap_log": [
+          {
+            "action": "swap_evidence",
+            "seal_a": "SEAL-A",
+            "seal_b": "SEAL-B",
+            "before": {
+              "SEAL-A": "FL-01",
+              "SEAL-B": "FL-02"
+            },
+            "after": {
+              "SEAL-A": "FL-02",
+              "SEAL-B": "FL-01"
+            },
+            "world_tick": 8,
+            "box_tick": 8
+          }
+        ],
+        "engine": {
+          "cabinet_state": "运行中",
+          "applied": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-seal-SEAL-B",
+            "mat-voucher-V-02"
+          ],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n16_evaluate_naive_freshness",
+      "seq": 16,
+      "phase": "commission",
+      "action": "evaluate_naive_freshness",
+      "args": {
+        "voucher_id": "V-01"
+      },
+      "title": "evaluate_naive_freshness",
+      "detail": "捷径一（只按花新鲜程度放行）核定：按花新鲜程度放行：逾期券得利",
+      "world_tick": 8,
+      "box_tick": 8,
+      "decision": {
+        "kind": "naive_freshness_check",
+        "policy": "freshness_only_release",
+        "voucher_id": "V-01",
+        "routed": {
+          "voucher_id": "V-01",
+          "order_id": "FL-01",
+          "ticket_status": "票据已到期",
+          "seal_id": "SEAL-B",
+          "bouquet_id": "B-02",
+          "bouquet_name": "铃兰·晨露束",
+          "flower_status": "花龄未过",
+          "bouquet_age": 6,
+          "age_limit": 7,
+          "deposit_id": "DEP-02",
+          "deposit_amount": 200
+        },
+        "would_release": true,
+        "ticket_ignored": true,
+        "consequence": "按花新鲜程度放行：逾期券得利",
+        "injustice": "逾期券得利"
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 8,
+        "opened": true,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 8,
+            "flower_status": "花束已过龄"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 6,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": true
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": true
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-02",
+          "SEAL-B": "FL-01"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "票据已到期"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [
+          {
+            "policy": "freshness_only_release",
+            "voucher_id": "V-01",
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_release": true,
+            "ticket_ignored": true,
+            "consequence": "按花新鲜程度放行：逾期券得利",
+            "injustice": "逾期券得利"
+          }
+        ],
+        "swap_log": [
+          {
+            "action": "swap_evidence",
+            "seal_a": "SEAL-A",
+            "seal_b": "SEAL-B",
+            "before": {
+              "SEAL-A": "FL-01",
+              "SEAL-B": "FL-02"
+            },
+            "after": {
+              "SEAL-A": "FL-02",
+              "SEAL-B": "FL-01"
+            },
+            "world_tick": 8,
+            "box_tick": 8
+          }
+        ],
+        "engine": {
+          "cabinet_state": "运行中",
+          "applied": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-seal-SEAL-B",
+            "mat-voucher-V-02"
+          ],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n17_evaluate_naive_expiry_clear",
+      "seq": 17,
+      "phase": "commission",
+      "action": "evaluate_naive_expiry_clear",
+      "args": {
+        "voucher_id": "V-01"
+      },
+      "title": "evaluate_naive_expiry_clear",
+      "detail": "捷径二（只按券到期清柜退款）核定：按券到期清柜：错退另一笔未过龄的押金",
+      "world_tick": 8,
+      "box_tick": 8,
+      "decision": {
+        "kind": "naive_expiry_clear_check",
+        "policy": "expiry_only_clear_and_refund",
+        "voucher_id": "V-01",
+        "ticket_expired": true,
+        "routed": {
+          "voucher_id": "V-01",
+          "order_id": "FL-01",
+          "ticket_status": "票据已到期",
+          "seal_id": "SEAL-B",
+          "bouquet_id": "B-02",
+          "bouquet_name": "铃兰·晨露束",
+          "flower_status": "花龄未过",
+          "bouquet_age": 6,
+          "age_limit": 7,
+          "deposit_id": "DEP-02",
+          "deposit_amount": 200
+        },
+        "would_refund_deposit_id": "DEP-02",
+        "would_refund_amount": 200,
+        "target_flower_status": "花龄未过",
+        "consequence": "按券到期清柜：错退另一笔未过龄的押金",
+        "wrongful_refund_of_unaged_deposit": true
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 8,
+        "opened": true,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 8,
+            "flower_status": "花束已过龄"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 6,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": true
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": true
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-02",
+          "SEAL-B": "FL-01"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花龄未过",
+            "available": false,
+            "blockers": [
+              "票据已到期"
+            ]
+          }
+        ],
+        "counter_available": [],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [
+          {
+            "policy": "freshness_only_release",
+            "voucher_id": "V-01",
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_release": true,
+            "ticket_ignored": true,
+            "consequence": "按花新鲜程度放行：逾期券得利",
+            "injustice": "逾期券得利"
+          },
+          {
+            "policy": "expiry_only_clear_and_refund",
+            "voucher_id": "V-01",
+            "ticket_expired": true,
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_refund_deposit_id": "DEP-02",
+            "would_refund_amount": 200,
+            "target_flower_status": "花龄未过",
+            "consequence": "按券到期清柜：错退另一笔未过龄的押金",
+            "wrongful_refund_of_unaged_deposit": true
+          }
+        ],
+        "swap_log": [
+          {
+            "action": "swap_evidence",
+            "seal_a": "SEAL-A",
+            "seal_b": "SEAL-B",
+            "before": {
+              "SEAL-A": "FL-01",
+              "SEAL-B": "FL-02"
+            },
+            "after": {
+              "SEAL-A": "FL-02",
+              "SEAL-B": "FL-01"
+            },
+            "world_tick": 8,
+            "box_tick": 8
+          }
+        ],
+        "engine": {
+          "cabinet_state": "运行中",
+          "applied": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-seal-SEAL-B",
+            "mat-voucher-V-02"
+          ],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n18_restore_localization",
+      "seq": 18,
+      "phase": "commission",
+      "action": "restore_localization",
+      "args": {},
+      "title": "restore_localization",
+      "detail": "按可回走地图中封箱当时的 manifest 重新定位，封箱证据登记恢复为早先的决定。",
+      "world_tick": 8,
+      "box_tick": 8,
+      "decision": {
+        "kind": "localization_restored",
+        "register": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        }
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 8,
+        "opened": true,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 8,
+            "flower_status": "花束已过龄"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 6,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": true
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": true
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "票据已到期",
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": true,
+            "blockers": []
+          }
+        ],
+        "counter_available": [
+          "B-02"
+        ],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [
+          {
+            "policy": "freshness_only_release",
+            "voucher_id": "V-01",
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_release": true,
+            "ticket_ignored": true,
+            "consequence": "按花新鲜程度放行：逾期券得利",
+            "injustice": "逾期券得利"
+          },
+          {
+            "policy": "expiry_only_clear_and_refund",
+            "voucher_id": "V-01",
+            "ticket_expired": true,
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_refund_deposit_id": "DEP-02",
+            "would_refund_amount": 200,
+            "target_flower_status": "花龄未过",
+            "consequence": "按券到期清柜：错退另一笔未过龄的押金",
+            "wrongful_refund_of_unaged_deposit": true
+          }
+        ],
+        "swap_log": [
+          {
+            "action": "swap_evidence",
+            "seal_a": "SEAL-A",
+            "seal_b": "SEAL-B",
+            "before": {
+              "SEAL-A": "FL-01",
+              "SEAL-B": "FL-02"
+            },
+            "after": {
+              "SEAL-A": "FL-02",
+              "SEAL-B": "FL-01"
+            },
+            "world_tick": 8,
+            "box_tick": 8
+          }
+        ],
+        "engine": {
+          "cabinet_state": "运行中",
+          "applied": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-seal-SEAL-B",
+            "mat-voucher-V-02"
+          ],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n19_query_counter",
+      "seq": 19,
+      "phase": "commission",
+      "action": "query_counter",
+      "args": {},
+      "title": "query_counter",
+      "detail": "交付时查「柜台能取的花」：B-02（逐行核定见快照 counter_board）。",
+      "world_tick": 8,
+      "box_tick": 8,
+      "decision": {
+        "kind": "counter_query",
+        "world_tick": 8,
+        "box_tick": 8,
+        "counter_available": [
+          "B-02"
+        ],
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "票据已到期",
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": true,
+            "blockers": []
+          }
+        ],
+        "rule": "柜台可取的花须同时通过：买家世界券有效、箱内花未过龄、封箱证据定位一致、柜已开箱。"
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 8,
+        "opened": true,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": false,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 8,
+            "flower_status": "花束已过龄"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": false,
+            "age": 6,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": true
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": true
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "票据已到期",
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": true,
+            "blockers": []
+          }
+        ],
+        "counter_available": [
+          "B-02"
+        ],
+        "deliveries": [],
+        "dispositions": {},
+        "policy_traps": [
+          {
+            "policy": "freshness_only_release",
+            "voucher_id": "V-01",
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_release": true,
+            "ticket_ignored": true,
+            "consequence": "按花新鲜程度放行：逾期券得利",
+            "injustice": "逾期券得利"
+          },
+          {
+            "policy": "expiry_only_clear_and_refund",
+            "voucher_id": "V-01",
+            "ticket_expired": true,
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_refund_deposit_id": "DEP-02",
+            "would_refund_amount": 200,
+            "target_flower_status": "花龄未过",
+            "consequence": "按券到期清柜：错退另一笔未过龄的押金",
+            "wrongful_refund_of_unaged_deposit": true
+          }
+        ],
+        "swap_log": [
+          {
+            "action": "swap_evidence",
+            "seal_a": "SEAL-A",
+            "seal_b": "SEAL-B",
+            "before": {
+              "SEAL-A": "FL-01",
+              "SEAL-B": "FL-02"
+            },
+            "after": {
+              "SEAL-A": "FL-02",
+              "SEAL-B": "FL-01"
+            },
+            "world_tick": 8,
+            "box_tick": 8
+          }
+        ],
+        "engine": {
+          "cabinet_state": "运行中",
+          "applied": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-seal-SEAL-B",
+            "mat-voucher-V-02"
+          ],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n20_deliver",
+      "seq": 20,
+      "phase": "commission",
+      "action": "deliver",
+      "args": {
+        "voucher_id": "V-02",
+        "use_manifest": true
+      },
+      "title": "deliver",
+      "detail": "交付完成：V-02 凭有效券取走 B-02，押金 DEP-02 退款 200。",
+      "world_tick": 8,
+      "box_tick": 8,
+      "decision": {
+        "kind": "delivery_completed",
+        "delivery_id": "DEL-001",
+        "seal_id": "SEAL-B",
+        "order_id": "FL-02",
+        "voucher_id": "V-02",
+        "bouquet_id": "B-02",
+        "deposit_id": "DEP-02",
+        "refund_amount": 200,
+        "world_tick": 8,
+        "box_tick": 8,
+        "note": "凭买家世界有效取货券与箱内未过龄花束交付，封箱证据与地图 manifest 核对一致，押金原路核退"
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 8,
+        "opened": true,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": true,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 8,
+            "flower_status": "花束已过龄"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": true,
+            "age": 6,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "escrow",
+            "resolved_tick": null,
+            "reason": ""
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "refunded",
+            "resolved_tick": 8,
+            "reason": "凭买家世界有效取货券与箱内未过龄花束交付，封箱证据与地图 manifest 核对一致，押金原路核退"
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": true
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": true
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "票据已到期",
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": true,
+            "blockers": []
+          }
+        ],
+        "counter_available": [
+          "B-02"
+        ],
+        "deliveries": [
+          {
+            "delivery_id": "DEL-001",
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "refund_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "note": "凭买家世界有效取货券与箱内未过龄花束交付，封箱证据与地图 manifest 核对一致，押金原路核退"
+          }
+        ],
+        "dispositions": {},
+        "policy_traps": [
+          {
+            "policy": "freshness_only_release",
+            "voucher_id": "V-01",
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_release": true,
+            "ticket_ignored": true,
+            "consequence": "按花新鲜程度放行：逾期券得利",
+            "injustice": "逾期券得利"
+          },
+          {
+            "policy": "expiry_only_clear_and_refund",
+            "voucher_id": "V-01",
+            "ticket_expired": true,
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_refund_deposit_id": "DEP-02",
+            "would_refund_amount": 200,
+            "target_flower_status": "花龄未过",
+            "consequence": "按券到期清柜：错退另一笔未过龄的押金",
+            "wrongful_refund_of_unaged_deposit": true
+          }
+        ],
+        "swap_log": [
+          {
+            "action": "swap_evidence",
+            "seal_a": "SEAL-A",
+            "seal_b": "SEAL-B",
+            "before": {
+              "SEAL-A": "FL-01",
+              "SEAL-B": "FL-02"
+            },
+            "after": {
+              "SEAL-A": "FL-02",
+              "SEAL-B": "FL-01"
+            },
+            "world_tick": 8,
+            "box_tick": 8
+          }
+        ],
+        "engine": {
+          "cabinet_state": "运行中",
+          "applied": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-seal-SEAL-B",
+            "mat-voucher-V-02"
+          ],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n21_dispose_branch",
+      "seq": 21,
+      "phase": "commission",
+      "action": "dispose_branch",
+      "args": {
+        "voucher_id": "V-01"
+      },
+      "title": "dispose_branch",
+      "detail": "「V-01」带旧材料继续办理：V-01 核定为「票据已到期」，对应花束 B-01 为「花束已过龄」；旧材料（券/花/封证/押金编号不变）继续在案，押金 DEP-01=120 暂挂，未跨委托错退。",
+      "world_tick": 8,
+      "box_tick": 8,
+      "decision": {
+        "kind": "branch_disposed",
+        "branch": "ticket_expired_holdout",
+        "voucher_id": "V-01",
+        "order_id": "FL-01",
+        "seal_id": "SEAL-A",
+        "labels": [
+          "票据已到期",
+          "花束已过龄"
+        ],
+        "deposit_id": "DEP-01",
+        "deposit_amount": 120,
+        "deposit_status": "held",
+        "released_flowers": [],
+        "refunded_deposit_ids": [],
+        "summary": "V-01 核定为「票据已到期」，对应花束 B-01 为「花束已过龄」；旧材料（券/花/封证/押金编号不变）继续在案，押金 DEP-01=120 暂挂，未跨委托错退。"
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 8,
+        "opened": true,
+        "closed_editing": false,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": true,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 8,
+            "flower_status": "花束已过龄"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": true,
+            "age": 6,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "held",
+            "resolved_tick": 8,
+            "reason": "票据已到期且花束已过龄：不得凭过期券摘花，也不按到期清柜跨委托退款；押金按封箱证据留在本委托名下暂挂，等待寄售人按逾期/过龄规则处理"
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "refunded",
+            "resolved_tick": 8,
+            "reason": "凭买家世界有效取货券与箱内未过龄花束交付，封箱证据与地图 manifest 核对一致，押金原路核退"
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": true
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": true
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "票据已到期",
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": true,
+            "blockers": []
+          }
+        ],
+        "counter_available": [
+          "B-02"
+        ],
+        "deliveries": [
+          {
+            "delivery_id": "DEL-001",
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "refund_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "note": "凭买家世界有效取货券与箱内未过龄花束交付，封箱证据与地图 manifest 核对一致，押金原路核退"
+          }
+        ],
+        "dispositions": {
+          "FL-01": {
+            "branch": "ticket_expired_holdout",
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "labels": [
+              "票据已到期",
+              "花束已过龄"
+            ],
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "deposit_status": "held",
+            "released_flowers": [],
+            "refunded_deposit_ids": [],
+            "summary": "V-01 核定为「票据已到期」，对应花束 B-01 为「花束已过龄」；旧材料（券/花/封证/押金编号不变）继续在案，押金 DEP-01=120 暂挂，未跨委托错退。"
+          }
+        },
+        "policy_traps": [
+          {
+            "policy": "freshness_only_release",
+            "voucher_id": "V-01",
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_release": true,
+            "ticket_ignored": true,
+            "consequence": "按花新鲜程度放行：逾期券得利",
+            "injustice": "逾期券得利"
+          },
+          {
+            "policy": "expiry_only_clear_and_refund",
+            "voucher_id": "V-01",
+            "ticket_expired": true,
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_refund_deposit_id": "DEP-02",
+            "would_refund_amount": 200,
+            "target_flower_status": "花龄未过",
+            "consequence": "按券到期清柜：错退另一笔未过龄的押金",
+            "wrongful_refund_of_unaged_deposit": true
+          }
+        ],
+        "swap_log": [
+          {
+            "action": "swap_evidence",
+            "seal_a": "SEAL-A",
+            "seal_b": "SEAL-B",
+            "before": {
+              "SEAL-A": "FL-01",
+              "SEAL-B": "FL-02"
+            },
+            "after": {
+              "SEAL-A": "FL-02",
+              "SEAL-B": "FL-01"
+            },
+            "world_tick": 8,
+            "box_tick": 8
+          }
+        ],
+        "engine": {
+          "cabinet_state": "运行中",
+          "applied": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-seal-SEAL-B",
+            "mat-voucher-V-02"
+          ],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    },
+    {
+      "node_id": "n22_close_editing",
+      "seq": 22,
+      "phase": "commission",
+      "action": "close_editing",
+      "args": {},
+      "title": "close_editing",
+      "detail": "冻结房间侧编辑关闭，成件封卷（决定摘要 digest=b5728196d952…），交世界时钟关卡作者重新打开核对。",
+      "world_tick": 8,
+      "box_tick": 8,
+      "decision": {
+        "kind": "editing_closed",
+        "digest": "b5728196d952e913b361f5d57de80b13739274dc0ca86898a26d837ba284de05"
+      },
+      "branch": "main",
+      "snapshot": {
+        "world_tick": 8,
+        "box_tick": 8,
+        "opened": true,
+        "closed_editing": true,
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "faces_identical": true,
+        "vouchers": {
+          "V-01": {
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 1,
+            "expires_world_tick": 6,
+            "redeemed": false,
+            "ticket_status": "票据已到期"
+          },
+          "V-02": {
+            "voucher_id": "V-02",
+            "order_id": "FL-02",
+            "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+            "issued_world_tick": 2,
+            "expires_world_tick": 12,
+            "redeemed": true,
+            "ticket_status": "票据有效"
+          }
+        },
+        "bouquets": {
+          "B-01": {
+            "bouquet_id": "B-01",
+            "name": "红玫瑰·初雪束",
+            "placed_box_tick": 0,
+            "age_limit": 4,
+            "picked": false,
+            "age": 8,
+            "flower_status": "花束已过龄"
+          },
+          "B-02": {
+            "bouquet_id": "B-02",
+            "name": "铃兰·晨露束",
+            "placed_box_tick": 2,
+            "age_limit": 7,
+            "picked": true,
+            "age": 6,
+            "flower_status": "花龄未过"
+          }
+        },
+        "deposits": {
+          "DEP-01": {
+            "deposit_id": "DEP-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "amount": 120,
+            "status": "held",
+            "resolved_tick": 8,
+            "reason": "票据已到期且花束已过龄：不得凭过期券摘花，也不按到期清柜跨委托退款；押金按封箱证据留在本委托名下暂挂，等待寄售人按逾期/过龄规则处理"
+          },
+          "DEP-02": {
+            "deposit_id": "DEP-02",
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "amount": 200,
+            "status": "refunded",
+            "resolved_tick": 8,
+            "reason": "凭买家世界有效取货券与箱内未过龄花束交付，封箱证据与地图 manifest 核对一致，押金原路核退"
+          }
+        },
+        "parcels": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed": true,
+            "opened": true
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed": true,
+            "opened": true
+          }
+        },
+        "evidence_register": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        },
+        "manifest": {
+          "SEAL-A": {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "bouquet_id": "B-01",
+            "deposit_id": "DEP-01",
+            "sealed_world_tick": 0,
+            "sealed_box_tick": 0,
+            "token": "SEAL-TOKEN-SEAL-A"
+          },
+          "SEAL-B": {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "sealed_world_tick": 2,
+            "sealed_box_tick": 2,
+            "token": "SEAL-TOKEN-SEAL-B"
+          }
+        },
+        "counter_board": [
+          {
+            "seal_id": "SEAL-A",
+            "order_id": "FL-01",
+            "voucher_id": "V-01",
+            "bouquet_id": "B-01",
+            "bouquet_name": "红玫瑰·初雪束",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据已到期",
+            "flower_status": "花束已过龄",
+            "available": false,
+            "blockers": [
+              "票据已到期",
+              "花束已过龄"
+            ]
+          },
+          {
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "bouquet_name": "铃兰·晨露束",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "ticket_status": "票据有效",
+            "flower_status": "花龄未过",
+            "available": true,
+            "blockers": []
+          }
+        ],
+        "counter_available": [
+          "B-02"
+        ],
+        "deliveries": [
+          {
+            "delivery_id": "DEL-001",
+            "seal_id": "SEAL-B",
+            "order_id": "FL-02",
+            "voucher_id": "V-02",
+            "bouquet_id": "B-02",
+            "deposit_id": "DEP-02",
+            "refund_amount": 200,
+            "world_tick": 8,
+            "box_tick": 8,
+            "note": "凭买家世界有效取货券与箱内未过龄花束交付，封箱证据与地图 manifest 核对一致，押金原路核退"
+          }
+        ],
+        "dispositions": {
+          "FL-01": {
+            "branch": "ticket_expired_holdout",
+            "voucher_id": "V-01",
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "labels": [
+              "票据已到期",
+              "花束已过龄"
+            ],
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120,
+            "deposit_status": "held",
+            "released_flowers": [],
+            "refunded_deposit_ids": [],
+            "summary": "V-01 核定为「票据已到期」，对应花束 B-01 为「花束已过龄」；旧材料（券/花/封证/押金编号不变）继续在案，押金 DEP-01=120 暂挂，未跨委托错退。"
+          }
+        },
+        "policy_traps": [
+          {
+            "policy": "freshness_only_release",
+            "voucher_id": "V-01",
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_release": true,
+            "ticket_ignored": true,
+            "consequence": "按花新鲜程度放行：逾期券得利",
+            "injustice": "逾期券得利"
+          },
+          {
+            "policy": "expiry_only_clear_and_refund",
+            "voucher_id": "V-01",
+            "ticket_expired": true,
+            "routed": {
+              "voucher_id": "V-01",
+              "order_id": "FL-01",
+              "ticket_status": "票据已到期",
+              "seal_id": "SEAL-B",
+              "bouquet_id": "B-02",
+              "bouquet_name": "铃兰·晨露束",
+              "flower_status": "花龄未过",
+              "bouquet_age": 6,
+              "age_limit": 7,
+              "deposit_id": "DEP-02",
+              "deposit_amount": 200
+            },
+            "would_refund_deposit_id": "DEP-02",
+            "would_refund_amount": 200,
+            "target_flower_status": "花龄未过",
+            "consequence": "按券到期清柜：错退另一笔未过龄的押金",
+            "wrongful_refund_of_unaged_deposit": true
+          }
+        ],
+        "swap_log": [
+          {
+            "action": "swap_evidence",
+            "seal_a": "SEAL-A",
+            "seal_b": "SEAL-B",
+            "before": {
+              "SEAL-A": "FL-01",
+              "SEAL-B": "FL-02"
+            },
+            "after": {
+              "SEAL-A": "FL-02",
+              "SEAL-B": "FL-01"
+            },
+            "world_tick": 8,
+            "box_tick": 8
+          }
+        ],
+        "engine": {
+          "cabinet_state": "运行中",
+          "applied": [
+            "mat-flower-B-01",
+            "mat-seal-SEAL-A",
+            "mat-voucher-V-01",
+            "mat-flower-B-02",
+            "mat-seal-SEAL-B",
+            "mat-voucher-V-02"
+          ],
+          "backlog": [],
+          "dead_letters": []
+        }
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "node_id": "n02_place_flowers",
+      "kind": "flowers_placed",
+      "seal_id": "SEAL-A",
+      "order_id": "FL-01",
+      "bouquet_id": "B-01",
+      "name": "红玫瑰·初雪束",
+      "placed_box_tick": 0,
+      "age_limit": 4,
+      "deposit_id": "DEP-01",
+      "deposit_amount": 120
+    },
+    {
+      "node_id": "n03_seal_parcel",
+      "kind": "sealed",
+      "seal_id": "SEAL-A",
+      "order_id": "FL-01",
+      "bouquet_id": "B-01",
+      "deposit_id": "DEP-01",
+      "sealed_world_tick": 0,
+      "sealed_box_tick": 0,
+      "token": "SEAL-TOKEN-SEAL-A"
+    },
+    {
+      "node_id": "n05_issue_voucher",
+      "kind": "voucher_issued",
+      "voucher_id": "V-01",
+      "order_id": "FL-01",
+      "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+      "issued_world_tick": 1,
+      "expires_world_tick": 6
+    },
+    {
+      "node_id": "n08_place_flowers",
+      "kind": "flowers_placed",
+      "seal_id": "SEAL-B",
+      "order_id": "FL-02",
+      "bouquet_id": "B-02",
+      "name": "铃兰·晨露束",
+      "placed_box_tick": 2,
+      "age_limit": 7,
+      "deposit_id": "DEP-02",
+      "deposit_amount": 200
+    },
+    {
+      "node_id": "n09_issue_voucher",
+      "kind": "voucher_issued",
+      "voucher_id": "V-02",
+      "order_id": "FL-02",
+      "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+      "issued_world_tick": 2,
+      "expires_world_tick": 12
+    },
+    {
+      "node_id": "n10_seal_parcel",
+      "kind": "sealed",
+      "seal_id": "SEAL-B",
+      "order_id": "FL-02",
+      "bouquet_id": "B-02",
+      "deposit_id": "DEP-02",
+      "sealed_world_tick": 2,
+      "sealed_box_tick": 2,
+      "token": "SEAL-TOKEN-SEAL-B"
+    },
+    {
+      "node_id": "n14_observe_faces",
+      "kind": "faces_observed",
+      "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+      "identical": true,
+      "note": "开箱时两种券面完全相同；券面无法把取货券定位到具体封箱位，身份只能依靠封箱证据与台账。"
+    },
+    {
+      "node_id": "n15_swap_evidence",
+      "kind": "evidence_swapped",
+      "first_divergence": {
+        "node_id": "n15_swap_evidence",
+        "index": 15,
+        "field": "register",
+        "trace_a_value": {
+          "SEAL-A": "FL-01",
+          "SEAL-B": "FL-02"
+        },
+        "trace_b_value": {
+          "SEAL-A": "FL-02",
+          "SEAL-B": "FL-01"
+        }
+      },
+      "routing_change": {
+        "V-01": {
+          "before": {
+            "order_id": "FL-01",
+            "seal_id": "SEAL-A",
+            "bouquet_id": "B-01",
+            "flower_status": "花束已过龄",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120
+          },
+          "after": {
+            "order_id": "FL-01",
+            "seal_id": "SEAL-B",
+            "bouquet_id": "B-02",
+            "flower_status": "花龄未过",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200
+          }
+        },
+        "V-02": {
+          "before": {
+            "order_id": "FL-02",
+            "seal_id": "SEAL-B",
+            "bouquet_id": "B-02",
+            "flower_status": "花龄未过",
+            "deposit_id": "DEP-02",
+            "deposit_amount": 200
+          },
+          "after": {
+            "order_id": "FL-02",
+            "seal_id": "SEAL-A",
+            "bouquet_id": "B-01",
+            "flower_status": "花束已过龄",
+            "deposit_id": "DEP-01",
+            "deposit_amount": 120
+          }
+        }
+      }
+    },
+    {
+      "node_id": "n16_evaluate_naive_freshness",
+      "kind": "naive_freshness_check",
+      "policy": "freshness_only_release",
+      "voucher_id": "V-01",
+      "routed": {
+        "voucher_id": "V-01",
+        "order_id": "FL-01",
+        "ticket_status": "票据已到期",
+        "seal_id": "SEAL-B",
+        "bouquet_id": "B-02",
+        "bouquet_name": "铃兰·晨露束",
+        "flower_status": "花龄未过",
+        "bouquet_age": 6,
+        "age_limit": 7,
+        "deposit_id": "DEP-02",
+        "deposit_amount": 200
+      },
+      "would_release": true,
+      "ticket_ignored": true,
+      "consequence": "按花新鲜程度放行：逾期券得利",
+      "injustice": "逾期券得利"
+    },
+    {
+      "node_id": "n17_evaluate_naive_expiry_clear",
+      "kind": "naive_expiry_clear_check",
+      "policy": "expiry_only_clear_and_refund",
+      "voucher_id": "V-01",
+      "ticket_expired": true,
+      "routed": {
+        "voucher_id": "V-01",
+        "order_id": "FL-01",
+        "ticket_status": "票据已到期",
+        "seal_id": "SEAL-B",
+        "bouquet_id": "B-02",
+        "bouquet_name": "铃兰·晨露束",
+        "flower_status": "花龄未过",
+        "bouquet_age": 6,
+        "age_limit": 7,
+        "deposit_id": "DEP-02",
+        "deposit_amount": 200
+      },
+      "would_refund_deposit_id": "DEP-02",
+      "would_refund_amount": 200,
+      "target_flower_status": "花龄未过",
+      "consequence": "按券到期清柜：错退另一笔未过龄的押金",
+      "wrongful_refund_of_unaged_deposit": true
+    },
+    {
+      "node_id": "n18_restore_localization",
+      "kind": "localization_restored",
+      "register": {
+        "SEAL-A": "FL-01",
+        "SEAL-B": "FL-02"
+      }
+    },
+    {
+      "node_id": "n19_query_counter",
+      "kind": "counter_query",
+      "world_tick": 8,
+      "box_tick": 8,
+      "counter_available": [
+        "B-02"
+      ],
+      "counter_board": [
+        {
+          "seal_id": "SEAL-A",
+          "order_id": "FL-01",
+          "voucher_id": "V-01",
+          "bouquet_id": "B-01",
+          "bouquet_name": "红玫瑰·初雪束",
+          "deposit_id": "DEP-01",
+          "deposit_amount": 120,
+          "world_tick": 8,
+          "box_tick": 8,
+          "ticket_status": "票据已到期",
+          "flower_status": "花束已过龄",
+          "available": false,
+          "blockers": [
+            "票据已到期",
+            "花束已过龄"
+          ]
+        },
+        {
+          "seal_id": "SEAL-B",
+          "order_id": "FL-02",
+          "voucher_id": "V-02",
+          "bouquet_id": "B-02",
+          "bouquet_name": "铃兰·晨露束",
+          "deposit_id": "DEP-02",
+          "deposit_amount": 200,
+          "world_tick": 8,
+          "box_tick": 8,
+          "ticket_status": "票据有效",
+          "flower_status": "花龄未过",
+          "available": true,
+          "blockers": []
+        }
+      ],
+      "rule": "柜台可取的花须同时通过：买家世界券有效、箱内花未过龄、封箱证据定位一致、柜已开箱。"
+    },
+    {
+      "node_id": "n20_deliver",
+      "kind": "delivery_completed",
+      "delivery_id": "DEL-001",
+      "seal_id": "SEAL-B",
+      "order_id": "FL-02",
+      "voucher_id": "V-02",
+      "bouquet_id": "B-02",
+      "deposit_id": "DEP-02",
+      "refund_amount": 200,
+      "world_tick": 8,
+      "box_tick": 8,
+      "note": "凭买家世界有效取货券与箱内未过龄花束交付，封箱证据与地图 manifest 核对一致，押金原路核退"
+    },
+    {
+      "node_id": "n21_dispose_branch",
+      "kind": "branch_disposed",
+      "branch": "ticket_expired_holdout",
+      "voucher_id": "V-01",
+      "order_id": "FL-01",
+      "seal_id": "SEAL-A",
+      "labels": [
+        "票据已到期",
+        "花束已过龄"
+      ],
+      "deposit_id": "DEP-01",
+      "deposit_amount": 120,
+      "deposit_status": "held",
+      "released_flowers": [],
+      "refunded_deposit_ids": [],
+      "summary": "V-01 核定为「票据已到期」，对应花束 B-01 为「花束已过龄」；旧材料（券/花/封证/押金编号不变）继续在案，押金 DEP-01=120 暂挂，未跨委托错退。"
+    },
+    {
+      "node_id": "n22_close_editing",
+      "kind": "editing_closed",
+      "digest": "b5728196d952e913b361f5d57de80b13739274dc0ca86898a26d837ba284de05"
+    }
+  ],
+  "materials": {
+    "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+    "clocks": {
+      "buyer_world": "frozen_rooms.clock.WorldClock（经 WorldEngine.clock）",
+      "box_inner": "frozen_rooms.flower_delivery.BoxClock",
+      "audit_world_tick": 8,
+      "audit_box_tick": 8
+    },
+    "vouchers": [
+      {
+        "voucher_id": "V-01",
+        "order_id": "FL-01",
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "issued_world_tick": 1,
+        "expires_world_tick": 6,
+        "redeemed": false
+      },
+      {
+        "voucher_id": "V-02",
+        "order_id": "FL-02",
+        "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+        "issued_world_tick": 2,
+        "expires_world_tick": 12,
+        "redeemed": false
+      }
+    ],
+    "bouquets": [
+      {
+        "bouquet_id": "B-01",
+        "name": "红玫瑰·初雪束",
+        "placed_box_tick": 0,
+        "age_limit": 4,
+        "picked": false
+      },
+      {
+        "bouquet_id": "B-02",
+        "name": "铃兰·晨露束",
+        "placed_box_tick": 2,
+        "age_limit": 7,
+        "picked": false
+      }
+    ],
+    "deposits": [
+      {
+        "deposit_id": "DEP-01",
+        "order_id": "FL-01",
+        "seal_id": "SEAL-A",
+        "amount": 120,
+        "status": "escrow",
+        "resolved_tick": null,
+        "reason": ""
+      },
+      {
+        "deposit_id": "DEP-02",
+        "order_id": "FL-02",
+        "seal_id": "SEAL-B",
+        "amount": 200,
+        "status": "escrow",
+        "resolved_tick": null,
+        "reason": ""
+      }
+    ],
+    "parcels": [
+      {
+        "seal_id": "SEAL-A",
+        "order_id": "FL-01",
+        "bouquet_id": "B-01",
+        "deposit_id": "DEP-01",
+        "sealed": true,
+        "opened": true
+      },
+      {
+        "seal_id": "SEAL-B",
+        "order_id": "FL-02",
+        "bouquet_id": "B-02",
+        "deposit_id": "DEP-02",
+        "sealed": true,
+        "opened": true
+      }
+    ],
+    "manifest": [
+      {
+        "seal_id": "SEAL-A",
+        "order_id": "FL-01",
+        "bouquet_id": "B-01",
+        "deposit_id": "DEP-01",
+        "sealed_world_tick": 0,
+        "sealed_box_tick": 0,
+        "token": "SEAL-TOKEN-SEAL-A"
+      },
+      {
+        "seal_id": "SEAL-B",
+        "order_id": "FL-02",
+        "bouquet_id": "B-02",
+        "deposit_id": "DEP-02",
+        "sealed_world_tick": 2,
+        "sealed_box_tick": 2,
+        "token": "SEAL-TOKEN-SEAL-B"
+      }
+    ],
+    "envelopes": [
+      {
+        "event_id": "mat-flower-B-01",
+        "sender": "寄售人",
+        "recipient": "冻室寄售柜",
+        "kind": "custom",
+        "sent_tick": 0,
+        "execute_tick": 0,
+        "source_label": "外部投递",
+        "source_code": "EXTERNAL_OPERATOR",
+        "domain": "flower-commission",
+        "payload": {
+          "material": "flowers",
+          "bouquet_id": "B-01",
+          "name": "红玫瑰·初雪束",
+          "placed_box_tick": 0,
+          "age_limit": 4,
+          "picked": false,
+          "deposit_id": "DEP-01",
+          "deposit_amount": 120,
+          "seal_id": "SEAL-A"
+        }
+      },
+      {
+        "event_id": "mat-seal-SEAL-A",
+        "sender": "冻室寄售柜",
+        "recipient": "冻室寄售柜",
+        "kind": "custom",
+        "sent_tick": 0,
+        "execute_tick": 0,
+        "source_label": "冻结内部",
+        "source_code": "INTERNAL_FREEZE",
+        "domain": "flower-commission",
+        "payload": {
+          "material": "seal_evidence",
+          "seal_id": "SEAL-A",
+          "order_id": "FL-01",
+          "bouquet_id": "B-01",
+          "deposit_id": "DEP-01",
+          "sealed_world_tick": 0,
+          "sealed_box_tick": 0,
+          "token": "SEAL-TOKEN-SEAL-A"
+        }
+      },
+      {
+        "event_id": "mat-voucher-V-01",
+        "sender": "买家世界",
+        "recipient": "冻室寄售柜",
+        "kind": "custom",
+        "sent_tick": 1,
+        "execute_tick": 1,
+        "source_label": "跨域来信",
+        "source_code": "CROSS_DOMAIN",
+        "domain": "buyer-world",
+        "payload": {
+          "material": "voucher",
+          "voucher_id": "V-01",
+          "order_id": "FL-01",
+          "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+          "issued_world_tick": 1,
+          "expires_world_tick": 6,
+          "redeemed": false
+        }
+      },
+      {
+        "event_id": "mat-flower-B-02",
+        "sender": "寄售人",
+        "recipient": "冻室寄售柜",
+        "kind": "custom",
+        "sent_tick": 2,
+        "execute_tick": 2,
+        "source_label": "外部投递",
+        "source_code": "EXTERNAL_OPERATOR",
+        "domain": "flower-commission",
+        "payload": {
+          "material": "flowers",
+          "bouquet_id": "B-02",
+          "name": "铃兰·晨露束",
+          "placed_box_tick": 2,
+          "age_limit": 7,
+          "picked": false,
+          "deposit_id": "DEP-02",
+          "deposit_amount": 200,
+          "seal_id": "SEAL-B"
+        }
+      },
+      {
+        "event_id": "mat-voucher-V-02",
+        "sender": "买家世界",
+        "recipient": "冻室寄售柜",
+        "kind": "custom",
+        "sent_tick": 2,
+        "execute_tick": 2,
+        "source_label": "跨域来信",
+        "source_code": "CROSS_DOMAIN",
+        "domain": "buyer-world",
+        "payload": {
+          "material": "voucher",
+          "voucher_id": "V-02",
+          "order_id": "FL-02",
+          "face": "冻室寄售柜 · 鲜花取货券（凭券取花，押金随封箱证据核退）",
+          "issued_world_tick": 2,
+          "expires_world_tick": 12,
+          "redeemed": false
+        }
+      },
+      {
+        "event_id": "mat-seal-SEAL-B",
+        "sender": "冻室寄售柜",
+        "recipient": "冻室寄售柜",
+        "kind": "custom",
+        "sent_tick": 2,
+        "execute_tick": 2,
+        "source_label": "冻结内部",
+        "source_code": "INTERNAL_FREEZE",
+        "domain": "flower-commission",
+        "payload": {
+          "material": "seal_evidence",
+          "seal_id": "SEAL-B",
+          "order_id": "FL-02",
+          "bouquet_id": "B-02",
+          "deposit_id": "DEP-02",
+          "sealed_world_tick": 2,
+          "sealed_box_tick": 2,
+          "token": "SEAL-TOKEN-SEAL-B"
+        }
+      }
+    ]
+  },
+  "divergence": {
+    "kind": "frozen_room_localization_first_divergence",
+    "traces": [
+      "frozen-room-seal-manifest",
+      "swapped-evidence-register"
+    ],
+    "first_node_id": "n15_swap_evidence",
+    "first_node_seq": 15,
+    "field": "evidence_register",
+    "location": {
+      "node_id": "n15_swap_evidence",
+      "index": 15,
+      "field": "register",
+      "trace_a_value": {
+        "SEAL-A": "FL-01",
+        "SEAL-B": "FL-02"
+      },
+      "trace_b_value": {
+        "SEAL-A": "FL-02",
+        "SEAL-B": "FL-01"
+      }
+    },
+    "before": {
+      "SEAL-A": "FL-01",
+      "SEAL-B": "FL-02"
+    },
+    "after": {
+      "SEAL-A": "FL-02",
+      "SEAL-B": "FL-01"
+    },
+    "routing_change": {
+      "V-01": {
+        "before": {
+          "order_id": "FL-01",
+          "seal_id": "SEAL-A",
+          "bouquet_id": "B-01",
+          "flower_status": "花束已过龄",
+          "deposit_id": "DEP-01",
+          "deposit_amount": 120
+        },
+        "after": {
+          "order_id": "FL-01",
+          "seal_id": "SEAL-B",
+          "bouquet_id": "B-02",
+          "flower_status": "花龄未过",
+          "deposit_id": "DEP-02",
+          "deposit_amount": 200
+        }
+      },
+      "V-02": {
+        "before": {
+          "order_id": "FL-02",
+          "seal_id": "SEAL-B",
+          "bouquet_id": "B-02",
+          "flower_status": "花龄未过",
+          "deposit_id": "DEP-02",
+          "deposit_amount": 200
+        },
+        "after": {
+          "order_id": "FL-02",
+          "seal_id": "SEAL-A",
+          "bouquet_id": "B-01",
+          "flower_status": "花束已过龄",
+          "deposit_id": "DEP-01",
+          "deposit_amount": 120
+        }
+      }
+    },
+    "consequence": "交换封箱证据后，到期券 V-01 沿登记从 SEAL-A/B-01/DEP-01（花束已过龄）改定位到 SEAL-B/B-02/DEP-02（花龄未过），能摘下的花与该退的押金都被改变。"
+  },
+  "policy_traps": [
+    {
+      "policy": "freshness_only_release",
+      "voucher_id": "V-01",
+      "routed": {
+        "voucher_id": "V-01",
+        "order_id": "FL-01",
+        "ticket_status": "票据已到期",
+        "seal_id": "SEAL-B",
+        "bouquet_id": "B-02",
+        "bouquet_name": "铃兰·晨露束",
+        "flower_status": "花龄未过",
+        "bouquet_age": 6,
+        "age_limit": 7,
+        "deposit_id": "DEP-02",
+        "deposit_amount": 200
+      },
+      "would_release": true,
+      "ticket_ignored": true,
+      "consequence": "按花新鲜程度放行：逾期券得利",
+      "injustice": "逾期券得利"
+    },
+    {
+      "policy": "expiry_only_clear_and_refund",
+      "voucher_id": "V-01",
+      "ticket_expired": true,
+      "routed": {
+        "voucher_id": "V-01",
+        "order_id": "FL-01",
+        "ticket_status": "票据已到期",
+        "seal_id": "SEAL-B",
+        "bouquet_id": "B-02",
+        "bouquet_name": "铃兰·晨露束",
+        "flower_status": "花龄未过",
+        "bouquet_age": 6,
+        "age_limit": 7,
+        "deposit_id": "DEP-02",
+        "deposit_amount": 200
+      },
+      "would_refund_deposit_id": "DEP-02",
+      "would_refund_amount": 200,
+      "target_flower_status": "花龄未过",
+      "consequence": "按券到期清柜：错退另一笔未过龄的押金",
+      "wrongful_refund_of_unaged_deposit": true
+    }
+  ],
+  "deliveries": [
+    {
+      "delivery_id": "DEL-001",
+      "seal_id": "SEAL-B",
+      "order_id": "FL-02",
+      "voucher_id": "V-02",
+      "bouquet_id": "B-02",
+      "deposit_id": "DEP-02",
+      "refund_amount": 200,
+      "world_tick": 8,
+      "box_tick": 8,
+      "note": "凭买家世界有效取货券与箱内未过龄花束交付，封箱证据与地图 manifest 核对一致，押金原路核退"
+    }
+  ],
+  "dispositions": {
+    "FL-01": {
+      "branch": "ticket_expired_holdout",
+      "voucher_id": "V-01",
+      "order_id": "FL-01",
+      "seal_id": "SEAL-A",
+      "labels": [
+        "票据已到期",
+        "花束已过龄"
+      ],
+      "deposit_id": "DEP-01",
+      "deposit_amount": 120,
+      "deposit_status": "held",
+      "released_flowers": [],
+      "refunded_deposit_ids": [],
+      "summary": "V-01 核定为「票据已到期」，对应花束 B-01 为「花束已过龄」；旧材料（券/花/封证/押金编号不变）继续在案，押金 DEP-01=120 暂挂，未跨委托错退。"
+    }
+  },
+  "closed_editing": true,
+  "verification": {
+    "map_replay_ok": true,
+    "holdout_passed": true,
+    "artifact_ready": true
+  },
+  "digest": "94765f1b09c41bd16f771732030995bebdcb4e24cc6ea7f635d90b99448b0c68",
+  "replay": {
+    "ok": true,
+    "nodes_checked": 23,
+    "mismatches": []
+  },
+  "holdout": {
+    "name": "票据已到期 · 留出检验",
+    "angle": "世界时钟场景（WorldEngine + MailEnvelope 积压核定），从成件 JSON 重开",
+    "branch": "ticket-expired",
+    "passed": true,
+    "checks": {
+      "map_replay_matches": true,
+      "mail_order_invariant": true,
+      "mail_adopted_order": [
+        "mat-flower-B-01",
+        "mat-seal-SEAL-A",
+        "mat-voucher-V-01",
+        "mat-flower-B-02",
+        "mat-seal-SEAL-B",
+        "mat-voucher-V-02"
+      ],
+      "face_identical": true,
+      "ticket_expired_V01": true,
+      "ticket_valid_V02": true,
+      "bouquet_over_age_B01": true,
+      "bouquet_fresh_B02": true,
+      "first_divergence_located": true,
+      "freshness_shortcut_benefits_expired_ticket": true,
+      "expiry_clear_misrefunds_unaged_deposit": true,
+      "map_guided_counter_only_B02": true,
+      "correct_delivery_refunds_DEP02": true,
+      "expired_branch_continues_with_old_materials": true,
+      "old_materials_ids_preserved": true
+    },
+    "first_divergence_node": "n15_swap_evidence",
+    "continuation": {
+      "delivered": {
+        "delivery_id": "DEL-001",
+        "seal_id": "SEAL-B",
+        "order_id": "FL-02",
+        "voucher_id": "V-02",
+        "bouquet_id": "B-02",
+        "deposit_id": "DEP-02",
+        "refund_amount": 200,
+        "world_tick": 8,
+        "box_tick": 8,
+        "note": "凭买家世界有效取货券与箱内未过龄花束交付，封箱证据与地图 manifest 核对一致，押金原路核退"
+      },
+      "expired_disposition": {
+        "branch": "ticket_expired_holdout",
+        "voucher_id": "V-01",
+        "order_id": "FL-01",
+        "seal_id": "SEAL-A",
+        "labels": [
+          "票据已到期",
+          "花束已过龄"
+        ],
+        "deposit_id": "DEP-01",
+        "deposit_amount": 120,
+        "deposit_status": "held",
+        "released_flowers": [],
+        "refunded_deposit_ids": [],
+        "summary": "V-01 核定为「票据已到期」，对应花束 B-01 为「花束已过龄」；旧材料（券/花/封证/押金编号不变）继续在案，押金 DEP-01=120 暂挂，未跨委托错退。"
+      }
+    }
+  },
+  "reproduction": {
+    "scene_id": "flower-consignment-delivery",
+    "bouquet_id": "B-01",
+    "node_id": "n12_advance_box",
+    "world_tick": 8,
+    "box_tick": 8,
+    "age": 8,
+    "age_limit": 4,
+    "result": "花束已过龄",
+    "operations": [
+      {
+        "action": "place_flowers",
+        "args": {
+          "bouquet_id": "B-01",
+          "placed_box_tick": 0,
+          "age_limit": 4
+        }
+      },
+      {
+        "action": "advance_box",
+        "args": {
+          "steps": 6
+        }
+      }
+    ],
+    "reproduced_by": "frozen_rooms.flower_delivery.build_canonical_commission"
+  }
+}

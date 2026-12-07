@@ -1,9 +1,14 @@
-"""可复现场景：两局铃舌局、依赖事件、注销来信、暂停投递。
+"""可复现场景：两局铃舌局、依赖事件、注销来信、暂停投递、冻室寄售柜鲜花交付。
 
 场景不依赖 GUI，GUI 与测试都调用这里的函数，保证画面演示与断言同源。
 """
 
 from .engine import WorldEngine
+from .flower_delivery import (
+    build_canonical_commission,
+    reproduce_bouquet_over_age,
+    run_ticket_expired_holdout,
+)
 from .models import EventKind
 
 
@@ -116,3 +121,30 @@ def pause_and_external_delivery() -> WorldEngine:
     engine.tick()                      # tick=4 恢复
     engine.resume_room(a)
     return engine
+
+
+# ---------------------------------------------------------------------------
+# 冻室寄售柜的鲜花交付（世界时钟场景新增委托）
+# ---------------------------------------------------------------------------
+
+
+def flower_consignment_delivery():
+    """「冻室寄售柜的鲜花交付」标准委托：23 个可回走检查点的完整一局。
+
+    双时钟裁定：花龄随箱内时钟、取货券随买家世界时钟；开箱时两券面完全相同；
+    n15 交换封箱证据是冻结房间定位结果第一次分歧的位置；地图引导恢复封箱
+    manifest 后，交付时柜台能取的花只有 B-02，正确退 DEP-02；
+    「票据已到期」的 V-01/B-01 分支带旧材料继续处置，DEP-01 暂挂不错退。
+    """
+    return build_canonical_commission()
+
+
+def flower_bouquet_over_age_reproduction() -> dict:
+    """从世界时钟场景再现「花束已过龄」当时的同一组操作与检查点。"""
+    return reproduce_bouquet_over_age()
+
+
+def flower_ticket_expired_holdout() -> dict:
+    """以「票据已到期」作留出检验：在世界时钟场景从另一角度重走并出报告。"""
+    commission = build_canonical_commission()
+    return run_ticket_expired_holdout(commission.to_package())

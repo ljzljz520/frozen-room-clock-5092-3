@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="800" viewBox="0 0 1100 800" font-family="Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#d62728"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="800" fill="#f7f7fa"/>
+  <text x="24" y="36" font-size="20" font-weight="bold" fill="#222">冻结房间 · 操作图（界面布局与 frozen_rooms/gui.py 对应）</text>
+
+  <!-- 世界时钟条 -->
+  <rect x="24" y="52" width="1052" height="56" rx="8" fill="#ffffff" stroke="#bbb"/>
+  <text x="40" y="87" font-size="16" font-weight="bold" fill="#333">世界时钟 tick = 5</text>
+  <rect x="260" y="66" width="110" height="30" rx="5" fill="#e8eef7" stroke="#88a"/>
+  <text x="276" y="86" font-size="13" fill="#335">世界时钟 +1</text>
+  <rect x="380" y="66" width="60" height="30" rx="5" fill="#e8eef7" stroke="#88a"/>
+  <text x="398" y="86" font-size="13" fill="#335">+5</text>
+
+  <!-- 房间面板 -->
+  <g>
+    <rect x="24" y="124" width="516" height="250" rx="8" fill="#ffffff" stroke="#bbb"/>
+    <text x="40" y="150" font-size="15" font-weight="bold" fill="#333">房间 甲房</text>
+    <text x="40" y="178" font-size="13" fill="#444">状态：已冻结　盒盖：未封　身份：有效　铃舌：已被取走</text>
+    <text x="40" y="200" font-size="13" fill="#444">实际听到铃声：无　唤醒登记：无　死信：0 封</text>
+    <g font-size="12" fill="#335">
+      <rect x="40" y="216" width="80" height="28" rx="4" fill="#eef2f8" stroke="#99b"/><text x="66" y="235">冻结</text>
+      <rect x="128" y="216" width="100" height="28" rx="4" fill="#eef2f8" stroke="#99b"/><text x="142" y="235">解冻/恢复</text>
+      <rect x="236" y="216" width="80" height="28" rx="4" fill="#eef2f8" stroke="#99b"/><text x="262" y="235">暂停</text>
+      <rect x="324" y="216" width="100" height="28" rx="4" fill="#eef2f8" stroke="#99b"/><text x="342" y="235">重试积压</text>
+      <rect x="40" y="252" width="100" height="28" rx="4" fill="#fdeede" stroke="#c88"/><text x="56" y="271">取回铃舌</text>
+      <rect x="148" y="252" width="100" height="28" rx="4" fill="#fdeede" stroke="#c88"/><text x="164" y="271">封住盒盖</text>
+      <rect x="256" y="252" width="100" height="28" rx="4" fill="#fdeede" stroke="#c88"/><text x="272" y="271">注销身份</text>
+      <rect x="364" y="252" width="100" height="28" rx="4" fill="#e6f3e6" stroke="#7a7"/><text x="380" y="271">恢复身份</text>
+      <rect x="40" y="288" width="100" height="28" rx="4" fill="#e6f3e6" stroke="#7a7"/><text x="56" y="307">内部摇铃</text>
+      <rect x="148" y="288" width="100" height="28" rx="4" fill="#e6f3e6" stroke="#7a7"/><text x="164" y="307">外部来信</text>
+    </g>
+  </g>
+  <g>
+    <rect x="560" y="124" width="516" height="250" rx="8" fill="#ffffff" stroke="#bbb"/>
+    <text x="576" y="150" font-size="15" font-weight="bold" fill="#333">房间 乙房</text>
+    <text x="576" y="178" font-size="13" fill="#444">状态：已冻结　盒盖：未封　身份：有效　铃舌：在场</text>
+    <text x="576" y="200" font-size="13" fill="#444">实际听到铃声：无（解冻后核定）　死信：0 封</text>
+    <text x="576" y="232" font-size="12" fill="#888">（按钮配置与甲房相同）</text>
+  </g>
+
+  <!-- 场景条 -->
+  <rect x="24" y="390" width="1052" height="58" rx="8" fill="#ffffff" stroke="#bbb"/>
+  <text x="40" y="414" font-size="13" font-weight="bold" fill="#333">世界时钟场景（一键载入）</text>
+  <g font-size="11" fill="#335">
+    <rect x="40" y="422" width="190" height="20" rx="4" fill="#e8eef7" stroke="#88a"/><text x="48" y="437">两局铃舌（不同封盒顺序）</text>
+    <rect x="238" y="422" width="140" height="20" rx="4" fill="#e8eef7" stroke="#88a"/><text x="246" y="437">依赖事件解冻核定</text>
+    <rect x="386" y="422" width="140" height="20" rx="4" fill="#e8eef7" stroke="#88a"/><text x="394" y="437">冻结前已注销</text>
+    <rect x="534" y="422" width="160" height="20" rx="4" fill="#e8eef7" stroke="#88a"/><text x="542" y="437">冻结期间失去身份</text>
+    <rect x="702" y="422" width="140" height="20" rx="4" fill="#e8eef7" stroke="#88a"/><text x="710" y="437">暂停后外部投递</text>
+    <rect x="850" y="422" width="90" height="20" rx="4" fill="#f3e8e8" stroke="#a88"/><text x="872" y="437">重置世界</text>
+  </g>
+
+  <!-- 积压事件来源面板（标注核心区域） -->
+  <rect x="24" y="466" width="1052" height="310" rx="8" fill="#ffffff" stroke="#d62728" stroke-width="2.5"/>
+  <text x="40" y="494" font-size="15" font-weight="bold" fill="#b02020">积压事件来源（独立参照：冻结内部 / 跨域来信 / 外部投递）</text>
+
+  <text x="48" y="526" font-size="13" font-weight="bold" fill="#222">【房间 甲房】</text>
+  <text x="64" y="552" font-size="13" font-weight="bold" fill="#4C78A8">[冻结内部] INTERNAL_FREEZE（1 个）</text>
+  <text x="80" y="573" font-size="12" fill="#4C78A8">· ring-A 类型=ring 发送时=t2 可执行时刻=t2</text>
+  <text x="64" y="601" font-size="13" font-weight="bold" fill="#F58518">[跨域来信] CROSS_DOMAIN（1 个）</text>
+  <text x="80" y="622" font-size="12" fill="#F58518">· cross-1 类型=custom 发送时=t3 可执行时刻=t3</text>
+  <text x="64" y="650" font-size="13" font-weight="bold" fill="#54A24B">[外部投递] EXTERNAL_OPERATOR（1 个）</text>
+  <text x="80" y="671" font-size="12" fill="#54A24B">· ext-1 类型=custom 发送时=t2 可执行时刻=t2</text>
+  <text x="64" y="699" font-size="13" font-weight="bold" fill="#888">死信（已作废）：</text>
+  <text x="80" y="720" font-size="12" fill="#888">· mail-pending 原因：收件者在冻结期间失去有效身份，恢复时来信作废（tick=4）</text>
+  <text x="64" y="752" font-size="12" fill="#999">【房间 乙房】……（同样按三类来源分组展示）</text>
+
+  <!-- 红色标注箭头与说明 -->
+  <path d="M980,440 C1000,452 1000,462 996,470" fill="none" stroke="#d62728" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="900" y="396" width="176" height="40" rx="6" fill="#fff3f3" stroke="#d62728"/>
+  <text x="910" y="413" font-size="12" font-weight="bold" fill="#b02020">积压事件来源所处位置</text>
+  <text x="910" y="429" font-size="11" fill="#b02020">窗口下半部红框面板</text>
+</svg>
